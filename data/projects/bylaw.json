@@ -1,0 +1,67 @@
+{
+ "slug": "bylaw",
+ "name": "Bylaw",
+ "detail": true,
+ "status": "NEAR mainnet",
+ "badges": [
+  "Built for NEAR HACKATHON 2026"
+ ],
+ "summary": "Give AI money. Keep the rules. A vault on NEAR that lets an AI agent spend only within limits its owner sets.",
+ "problem": "An AI agent can be tricked or hacked. If it holds a key to your money, you could lose all of it.",
+ "how": "The money sits in a vault contract, and the agent can only ask the vault to pay. The vault checks the owner’s limits: how much per payment, how much per day, who can be paid, plus emergency pause controls. A guardian also checks swap quotes and rejects any with hidden fees. Every decision goes into a log that can’t be quietly changed.",
+ "stats": [
+  {
+   "v": "Mainnet",
+   "l": "NEAR"
+  },
+  {
+   "v": "0.1 NEAR → 0.3785 USDC",
+   "l": "First swap, delivered on Base"
+  },
+  {
+   "v": "5 of 5",
+   "l": "Decisions replayed to head hash"
+  }
+ ],
+ "more": "Policy on the current vault: 0.15 NEAR per transaction, 0.30 NEAR per day, one allowlisted account.",
+ "stack": "Rust · NEAR · NEAR Intents · Python",
+ "flow": [
+  "Owner sets rules",
+  "Vault contract",
+  "Agent (restricted key)",
+  "Guardian (quote check)",
+  "NEAR Intents swap",
+  "Hash-chained event log"
+ ],
+ "accent": 1,
+ "highlights": [
+  "Policy proven on mainnet: an allowed spend, a non-allowlisted denial, an over-cap denial, an owner pause and a resume, each linked to the explorer.",
+  "Real swap: 0.1 NEAR in, 0.37853 USDC delivered on Base, checked field by field by the guardian before approval.",
+  "Tamper-evident log: replaying the five decision events reproduces the vault’s head hash; changing one byte breaks the chain."
+ ],
+ "limits": [
+  "A compromised agent key can only call spend and spend_intent.",
+  "The guardian refuses swap quotes that carry hidden fees."
+ ],
+ "links": [
+  {
+   "t": "GitHub",
+   "u": "https://github.com/MusaAis/leash"
+  },
+  {
+   "t": "Mainnet proof",
+   "u": "https://github.com/MusaAis/leash/blob/main/docs/mainnet-proof.md"
+  },
+  {
+   "t": "Testnet proof",
+   "u": "https://github.com/MusaAis/leash/blob/main/docs/testnet-proof.md"
+  },
+  {
+   "t": "Launch post",
+   "u": "https://x.com/musa_ais/status/2121687651124453460"
+  }
+ ],
+ "image": "bylaw.webp",
+ "alt": "Bylaw landing page",
+ "order": 3
+}

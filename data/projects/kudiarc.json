@@ -1,0 +1,44 @@
+{
+ "slug": "kudiarc",
+ "name": "KudiArc",
+ "detail": false,
+ "status": "Arc Testnet",
+ "badges": [],
+ "summary": "Swap stablecoins, send money to 10 African countries and earn yield, all in one app. Your deposit stays in escrow until the payout is confirmed, and you can take it back after 72 hours if nothing happened. Payouts are simulated on testnet.",
+ "stats": [
+  {
+   "v": "1,955",
+   "l": "Swaps via the app"
+  },
+  {
+   "v": "506",
+   "l": "Wallets"
+  },
+  {
+   "v": "$129,280",
+   "l": "Volume"
+  },
+  {
+   "v": "11,904 USYC",
+   "l": "Yield TVL"
+  }
+ ],
+ "stack": "Solidity · Foundry · Flask · SQLite · ethers.js",
+ "image": "kudiarc.webp",
+ "alt": "KudiArc v2 overview",
+ "links": [
+  {
+   "t": "GitHub",
+   "u": "https://github.com/KudiArc/kudi-arc"
+  },
+  {
+   "t": "Live app",
+   "u": "https://kudiarc.xyz"
+  },
+  {
+   "t": "v2 launch post",
+   "u": "https://x.com/musa_ais/status/2115564003183174084"
+  }
+ ],
+ "order": 4
+}

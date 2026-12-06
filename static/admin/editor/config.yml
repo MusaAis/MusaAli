@@ -1,0 +1,188 @@
+backend: {name: github, repo: MusaAis/MusaAli, branch: main}
+media_folder: static/assets
+public_folder: /assets
+site_url: https://musaali.vercel.app
+logo_url: /assets/favicon.png
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    icon: work
+    description: Cards on the home and projects pages. Turn on "Has its own page" for a full case study.
+    folder: data/projects
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    summary: "{{name}} · {{status}}"
+    sortable_fields: [order, name]
+    fields:
+      - {label: Order, name: order, widget: number, default: 10, hint: "Lower numbers show first"}
+      - {label: Slug, name: slug, widget: string, hint: "Lowercase, no spaces. Used in the page address."}
+      - {label: Name, name: name, widget: string}
+      - {label: Has its own page, name: detail, widget: boolean, default: false}
+      - {label: Status, name: status, widget: string, hint: "For example: Arc Testnet"}
+      - {label: Badges, name: badges, widget: list, required: false, field: {label: Badge, name: badge, widget: string}}
+      - {label: Summary, name: summary, widget: text}
+      - {label: Problem, name: problem, widget: text, required: false}
+      - {label: How it works, name: how, widget: text, required: false}
+      - label: Stats
+        name: stats
+        widget: list
+        required: false
+        fields: [{label: Value, name: v, widget: string}, {label: Label, name: l, widget: string}]
+      - {label: Line under the stats, name: more, widget: text, required: false}
+      - {label: Stack, name: stack, widget: string, required: false}
+      - {label: Architecture steps, name: flow, widget: list, required: false, field: {label: Step, name: step, widget: string}}
+      - {label: Highlighted step number, name: accent, widget: number, required: false, default: 0, hint: "Counts from 0"}
+      - {label: Engineering highlights, name: highlights, widget: list, required: false, field: {label: Highlight, name: h, widget: text}}
+      - {label: Limits, name: limits, widget: list, required: false, field: {label: Limit, name: l, widget: text}}
+      - {label: Image file name, name: image, widget: string, required: false, hint: "A file from the media library, for example agorafx.webp"}
+      - {label: Image description, name: alt, widget: string, required: false}
+      - label: Links
+        name: links
+        widget: list
+        fields: [{label: Text, name: t, widget: string}, {label: URL, name: u, widget: string}]
+  - name: posts
+    label: Writing
+    label_singular: Post
+    icon: edit_note
+    description: Turn on Published to show a post on the site. Drafts stay hidden.
+    folder: data/posts
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [order, title]
+    view_filters:
+      - {label: Drafts, field: published, pattern: false}
+      - {label: Published, field: published, pattern: true}
+    fields:
+      - {label: Order, name: order, widget: number, default: 1}
+      - {label: Slug, name: slug, widget: string, hint: "Lowercase, no spaces"}
+      - {label: Title, name: title, widget: string}
+      - {label: Date, name: date, widget: string, hint: "For example: December 2026"}
+      - {label: Published, name: published, widget: boolean, default: false}
+      - {label: Summary, name: summary, widget: text}
+      - {label: Body, name: body_md, widget: markdown}
+  - name: skills
+    label: Skills
+    label_singular: Skill group
+    icon: psychology
+    folder: data/skills
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.g}}"
+    summary: "{{g}}"
+    fields:
+      - {label: Order, name: order, widget: number, default: 10}
+      - {label: Group, name: g, widget: string}
+      - {label: Skills, name: i, widget: text, hint: "Separate with dots or commas"}
+  - name: recognition
+    label: Recognition
+    label_singular: Recognition
+    icon: emoji_events
+    folder: data/recognition
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.t}}"
+    summary: "{{t}}"
+    fields:
+      - {label: Order, name: order, widget: number, default: 10}
+      - {label: Title, name: t, widget: string}
+      - {label: Link, name: u, widget: string, required: false, hint: "Leave empty if there is no public link"}
+  - name: certs
+    label: Certificates
+    label_singular: Certificate
+    icon: workspace_premium
+    description: Shown on the About page once you add one.
+    folder: data/certs
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.name}}"
+    summary: "{{name}} · {{issuer}}"
+    fields:
+      - {label: Order, name: order, widget: number, default: 10}
+      - {label: Name, name: name, widget: string}
+      - {label: Issuer, name: issuer, widget: string}
+      - {label: Date, name: date, widget: string, required: false}
+      - {label: Link, name: url, widget: string, required: false}
+  - name: experience
+    label: Experience
+    label_singular: Role
+    icon: badge
+    folder: data/experience
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.org}}"
+    summary: "{{role}} · {{org}}"
+    fields:
+      - {label: Order, name: order, widget: number, default: 10}
+      - {label: Role, name: role, widget: string}
+      - {label: Organisation, name: org, widget: string}
+      - {label: Dates, name: dates, widget: string}
+      - {label: What I did, name: summary, widget: text}
+      - {label: Stack, name: stack, widget: string, required: false}
+      - {label: Link, name: url, widget: string, required: false}
+  - name: bring
+    label: What I bring
+    label_singular: Strength
+    icon: stars
+    folder: data/bring
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.title}}"
+    summary: "{{title}}"
+    fields:
+      - {label: Order, name: order, widget: number, default: 10}
+      - {label: Title, name: title, widget: string}
+      - {label: Text, name: text, widget: text}
+  - name: settings
+    label: Settings
+    icon: settings
+    files:
+      - name: site
+        label: Site, bio and contact
+        file: data/site.json
+        format: json
+        fields:
+          - {label: Site address, name: url, widget: string}
+          - {label: Google verification code, name: gsv, widget: string, required: false}
+          - {label: Headline, name: headline, widget: string}
+          - {label: Sub-line, name: sub, widget: string}
+          - {label: Top line (three keywords), name: eyebrow, widget: string, required: false}
+          - {label: Typewriter roles, name: roles, widget: list, required: false, field: {label: Role, name: role, widget: string}}
+          - {label: Open to (short), name: open_short, widget: text}
+          - {label: Open to (About page), name: open_long, widget: text}
+          - {label: Email, name: email, widget: string}
+          - {label: GitHub, name: github, widget: string}
+          - {label: X, name: x, widget: string}
+          - {label: Bio, name: bio, widget: text}
+          - {label: Education, name: edu, widget: string}
+          - {label: Community, name: community, widget: string}
+          - {label: How I build, name: how, widget: text}
+      - name: stats
+        label: AgoraFX stats
+        file: data/stats.json
+        format: json
+        fields:
+          - {label: As of (YYYY-MM-DD), name: as_of, widget: string}
+          - label: AgoraFX
+            name: agorafx
+            widget: object
+            fields:
+              - {label: Users, name: users, widget: number}
+              - {label: Predictions, name: predictions, widget: number}
+              - {label: TVL, name: tvl, widget: number}
+              - {label: Decisions, name: decisions, widget: number}
+              - {label: x402 payments, name: x402, widget: number}
+              - {label: Accuracy, name: accuracy, widget: number, value_type: float}
+              - {label: Markets, name: markets, widget: number}
+              - {label: Staked, name: staked, widget: number}
+              - {label: Slashed, name: slashed, widget: number}

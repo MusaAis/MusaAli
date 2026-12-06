@@ -1,0 +1,30 @@
+{
+ "slug": "vigil",
+ "name": "Vigil",
+ "detail": false,
+ "status": "Built for neatHack",
+ "badges": [],
+ "summary": "A monitoring agent for African payment systems. It keeps a log of its decisions that nobody can quietly change, and anyone can verify it on a public page.",
+ "stats": [
+  {
+   "v": "214",
+   "l": "Tests"
+  },
+  {
+   "v": "CI",
+   "l": "Passing"
+  }
+ ],
+ "stack": "Python · nginx · GitHub Actions",
+ "links": [
+  {
+   "t": "GitHub",
+   "u": "https://github.com/MusaAis/vigil"
+  },
+  {
+   "t": "Post on X",
+   "u": "https://x.com/musa_ais/status/2109670866904625482"
+  }
+ ],
+ "order": 5
+}

@@ -1,0 +1,85 @@
+{
+ "slug": "agorafx",
+ "name": "AgoraFX",
+ "detail": true,
+ "status": "Arc Testnet",
+ "badges": [
+  "Standout · Agora Agents",
+  "3rd place · Lepton Agents"
+ ],
+ "summary": "An AI agent that opens, bets on and settles currency-prediction markets on its own. It pays for its own data, and it loses part of its stake every time it gets a call wrong.",
+ "problem": "People and software need reliable currency information, especially for African currencies. And when an AI makes predictions, being wrong should have a real cost.",
+ "how": "The agent pays a small fee for a market signal, asks an AI model for a forecast, then opens a market and puts money behind its answer on the blockchain. Later it settles the result. If it was wrong, it loses part of its stake. Every decision is saved with a digital fingerprint so it can be checked.",
+ "stats": [
+  {
+   "v": "160",
+   "l": "Users"
+  },
+  {
+   "v": "12,142",
+   "l": "Predictions"
+  },
+  {
+   "v": "$17,858",
+   "l": "Value staked"
+  },
+  {
+   "v": "57,537",
+   "l": "Agent decisions"
+  },
+  {
+   "v": "47,527",
+   "l": "Automatic payments"
+  },
+  {
+   "v": "49.4%",
+   "l": "Agent accuracy"
+  }
+ ],
+ "more": "Agent-generated: 8,501 markets created · $3,904 staked by the agent · $1,451 slashed. Every market the agent created has been settled.",
+ "stack": "Python · FastAPI · web3.py · x402 · Solidity · Foundry · React · SQLite · Oracle Cloud",
+ "flow": [
+  "Signal source",
+  "x402 payment",
+  "Decision engine",
+  "Model forecast",
+  "On-chain market",
+  "Resolver",
+  "Settlement and reputation"
+ ],
+ "accent": 4,
+ "highlights": [
+  "Positional bias: the first market pair dominated the model’s picks, so the engine now scores each pair independently in randomised order.",
+  "Silent ABI mismatch: a missing field between two contract versions decoded without error and wasted gas; fixed and routed by version.",
+  "Upstream model withdrawn: the provider retired the model on 16 Aug 2026 and the agent moved to a new one without losing markets."
+ ],
+ "limits": [
+  "The model is right about half the time, which is why every wrong call costs it stake on-chain.",
+  "An upstream model withdrawal means switching models; the agent is built to survive it."
+ ],
+ "image": "agorafx.webp",
+ "alt": "AgoraFX live app statistics",
+ "links": [
+  {
+   "t": "GitHub",
+   "u": "https://github.com/MusaAis/agorafx"
+  },
+  {
+   "t": "Live app",
+   "u": "https://agorafx.vercel.app"
+  },
+  {
+   "t": "Launch post",
+   "u": "https://x.com/musa_ais/status/2055209292920246570"
+  },
+  {
+   "t": "Arc Showcase",
+   "u": "https://arc-showcase.thecanteenapp.com/p/agorafx"
+  },
+  {
+   "t": "Builder case study",
+   "u": "https://community.arc.io/home/forum/boards/ecosystem-showcase-and-launches-pdq/posts/how-i-built-agorafx-african-fx-prediction-markets-on-arc-or-canteen-builder-case-study-u3d9j7ip32"
+  }
+ ],
+ "order": 1
+}

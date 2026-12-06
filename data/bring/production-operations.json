@@ -1,0 +1,5 @@
+{
+ "title": "Production operations",
+ "text": "I deploy and run my own systems on Linux with nginx, systemd, Cloudflare and automated CI.",
+ "order": 4
+}

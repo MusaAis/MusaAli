@@ -1,0 +1,68 @@
+{
+ "slug": "ceedebooks",
+ "name": "CeedeBooks",
+ "detail": true,
+ "status": "Running on Arc Testnet",
+ "badges": [
+  "Built for Tameion Agents"
+ ],
+ "summary": "An AI agent that pays a small business’s bills and shows its work. The AI proposes each payment, and a smart contract enforces the spending limits.",
+ "problem": "Small businesses often pay bills from spreadsheets and chat messages, with little control and no clear record.",
+ "how": "For each invoice, the agent checks it against the purchase order and the delivery receipt, then decides to pay, hold or escalate. It records its decision on the blockchain first. Then the business’s own smart contract either pays or refuses, based on the limits the owner set. The records are signed and anchored on-chain, so anyone can check them.",
+ "stats": [
+  {
+   "v": "41",
+   "l": "Version tags"
+  },
+  {
+   "v": "900+",
+   "l": "Automated tests"
+  },
+  {
+   "v": "v1.3.3.4",
+   "l": "Latest release"
+  }
+ ],
+ "more": "In progress: an entry for the Arc + Walrus Challenge, releasing escrow only against a Walrus proof.",
+ "stack": "Python · FastAPI · Solidity · Foundry · web3.py · Circle wallets and Gateway · SQLite",
+ "flow": [
+  "Invoice",
+  "Three-way match",
+  "Decision",
+  "Hash committed on-chain",
+  "Budget contract",
+  "Signed ledger",
+  "On-chain anchor"
+ ],
+ "accent": 4,
+ "highlights": [
+  "False “paid” status: the wallet reported success on acceptance, before the payment was mined; fixed by polling to a final state.",
+  "Duplicate payments: a retry could pay twice; an on-chain idempotency check and a canonical invoice key stop it.",
+  "Prompt injection: invoice text is sanitised and covered by tests, including a self-found bug that stripped legitimate newlines."
+ ],
+ "limits": [
+  "Prompt injection is covered by hardening tests.",
+  "The contract enforces limits and proves a decision was committed first; the invoice match itself runs off-chain."
+ ],
+ "image": "ceedebooks.webp",
+ "alt": "CeedeBooks home page",
+ "links": [
+  {
+   "t": "GitHub",
+   "u": "https://github.com/MusaAis/CeedeBooks"
+  },
+  {
+   "t": "Live site",
+   "u": "https://ceedebooks.xyz"
+  },
+  {
+   "t": "Launch post",
+   "u": "https://x.com/musa_ais/status/2111616364859293849"
+  },
+  {
+   "t": "Arc Showcase",
+   "u": "https://arc-showcase.thecanteenapp.com/p/ceedebooks"
+  }
+ ],
+ "order": 2
+}
