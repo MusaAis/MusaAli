@@ -1,14 +1,14 @@
 {
- "as_of": "2026-12-06",
+ "as_of": "2026-12-07",
  "agorafx": {
   "users": 160,
   "predictions": 12142,
   "tvl": 17858,
-  "decisions": 58001,
-  "x402": 47925,
+  "decisions": 58343,
+  "x402": 48222,
   "accuracy": 49.4,
-  "markets": 8501,
-  "staked": 3904,
+  "markets": 8502,
+  "staked": 3906,
   "slashed": 1451
  }
 }
