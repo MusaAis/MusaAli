@@ -36,7 +36,7 @@
    "l": "Agent accuracy"
   }
  ],
- "more": "Agent-generated: 8,501 markets created · $3,904 staked by the agent · $1,451 slashed. Every market the agent created has been settled.",
+ "more": "Agent-generated: 8,501 markets created · $3,904 staked by the agent · $1,451 slashed.",
  "stack": "Python · FastAPI · web3.py · x402 · Solidity · Foundry · React · SQLite · Oracle Cloud",
  "flow": [
   "Signal source",
@@ -54,8 +54,10 @@
   "Upstream model withdrawn: the provider retired the model on 16 Aug 2026 and the agent moved to a new one without losing markets."
  ],
  "limits": [
-  "The model is right about half the time, which is why every wrong call costs it stake on-chain.",
-  "An upstream model withdrawal means switching models; the agent is built to survive it."
+  "Testnet only: every amount staked, paid or slashed is test USDC on Arc Testnet, so none of the figures are revenue.",
+  "The model is right about half the time, so there is no demonstrated predictive edge. Wrong calls cost it stake on-chain by design, which makes that visible instead of hiding it.",
+  "The agent’s own x402 signal purchases pay an address its operator controls, so the payment count shows the payment flow works, not outside demand.",
+  "It depends on a third-party model provider; when one model was withdrawn, the agent had to be moved to another."
  ],
  "image": "agorafx.webp",
  "alt": "AgoraFX live app statistics",

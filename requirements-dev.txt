@@ -1,0 +1,7 @@
+# Everything needed to regenerate the CV, the icons and to run the tests.
+# The Vercel build only needs requirements.txt.
+-r requirements.txt
+reportlab>=4.2,<6
+Pillow>=11,<14
+pypdf>=5,<7
+pytest>=8,<10

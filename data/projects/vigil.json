@@ -7,7 +7,7 @@
  "summary": "A monitoring agent for African payment systems. It keeps a log of its decisions that nobody can quietly change, and anyone can verify it on a public page.",
  "stats": [
   {
-   "v": "214",
+   "v": "266",
    "l": "Tests"
   },
   {

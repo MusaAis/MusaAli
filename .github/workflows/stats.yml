@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: stats
+  cancel-in-progress: false
 jobs:
   stats:
     runs-on: ubuntu-latest
@@ -11,14 +14,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - run: pip install -r requirements-dev.txt
       - run: python scripts/update_stats.py
         env:
           AGORAFX_API: ${{ vars.AGORAFX_API }}
+          KUDIARC_API: ${{ vars.KUDIARC_API }}
       - run: python scripts/github_activity.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # A personal access token with the read:user scope, saved as a repository secret.
+          # Falls back to the built-in token, which only sees public contributions.
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+      - run: python scripts/build_cv.py
       - run: |
-          git add data
+          git add data static/cv.pdf
           git diff --cached --quiet && exit 0
           git config user.name "stats-bot" && git config user.email "stats-bot@users.noreply.github.com"
-          git commit -m "Refresh stats" && git push
+          git commit -m "Refresh stats" && git pull --rebase origin "${GITHUB_REF_NAME}" && git push
+      # Runs last on purpose: the data is committed first, then a stale source turns the run red.
+      - run: python scripts/check_fresh.py

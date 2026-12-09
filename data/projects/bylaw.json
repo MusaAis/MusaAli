@@ -37,15 +37,17 @@
  "highlights": [
   "Policy proven on mainnet: an allowed spend, a non-allowlisted denial, an over-cap denial, an owner pause and a resume, each linked to the explorer.",
   "Real swap: 0.1 NEAR in, 0.37853 USDC delivered on Base, checked field by field by the guardian before approval.",
-  "Tamper-evident log: replaying the five decision events reproduces the vault’s head hash; changing one byte breaks the chain."
+  "Tamper-evident log: replaying the five decision events reproduces the vault’s head hash; changing one byte breaks the chain.",
+  "Restricted keys: a compromised agent key can only call spend and spend_intent."
  ],
  "limits": [
-  "A compromised agent key can only call spend and spend_intent.",
-  "The guardian refuses swap quotes that carry hidden fees."
+  "The mainnet proof uses small amounts (caps of 0.15 NEAR per transaction and 0.30 NEAR per day), enough to prove the rules, not to show behaviour at scale.",
+  "The contract and agent have not had an external security audit.",
+  "Swap quotes are checked by a single guardian account. The vault enforces caps, pauses and a single-use approval that expires within 30 minutes, but the quote check itself runs in the guardian’s off-chain code."
  ],
  "links": [
   {
-   "t": "GitHub",
+   "t": "GitHub (repo: leash)",
    "u": "https://github.com/MusaAis/leash"
   },
   {

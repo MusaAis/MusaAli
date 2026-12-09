@@ -1,0 +1,70 @@
+{
+ "title": "Musa Ali (Musa Ais)",
+ "eyebrow": "FULL-STACK | AI AGENTS | WEB3",
+ "location": "Nigeria (open to remote)",
+ "summary": "Full-stack developer and computer science student. I build autonomous AI agents and x402 agentic payments, with smart contracts that enforce hard spending limits. Open to work: full-stack, AI agent and Web3 roles, internships and collaborations.",
+ "experience": [
+  {
+   "role": "Independent Developer, Web3 and AI agents",
+   "dates": "2024 to present",
+   "text": "Designed, built and deployed the five projects below end to end, with two hackathon placements."
+  }
+ ],
+ "projects": {
+  "agorafx": {
+   "status": "Arc Testnet",
+   "text": "Autonomous agent that opens, bets on and settles FX prediction markets on Arc, paying for its own data over x402. Standout at Agora Agents; 3rd place at Lepton Agents.",
+   "metrics": "{users} users · {predictions} predictions · {value_staked} staked · {agent_accuracy} agent accuracy",
+   "links": [
+    "GitHub",
+    "Live app"
+   ]
+  },
+  "ceedebooks": {
+   "status": "Arc Testnet",
+   "text": "AI accounts-payable agent for African SMEs; a smart contract enforces the spending limits.",
+   "metrics": "{automated_tests} automated tests · {version_tags} version tags · latest {latest_release}",
+   "links": [
+    "GitHub",
+    "Live site"
+   ]
+  },
+  "bylaw": {
+   "status": "NEAR mainnet",
+   "text": "Spending control for AI agents on NEAR: a Rust vault enforces limits, allowlists and emergency controls, with a hash-chained decision log.",
+   "metrics": "Mainnet proof of an allowed spend, denials, pause and resume · first swap {first_swap_delivered_on_base} delivered on Base · {decisions_replayed_to_head_hash} decisions replayed to the head hash",
+   "links": [
+    "GitHub",
+    "Mainnet proof"
+   ]
+  },
+  "kudiarc": {
+   "status": "Arc Testnet",
+   "text": "Stablecoin swaps, escrow-backed remittance to 10 African countries and USYC yield. Payouts are simulated on testnet.",
+   "metrics": "{swaps_via_the_app} swaps · {wallets} wallets · {volume} volume · {yield_tvl} yield TVL",
+   "links": [
+    "GitHub",
+    "Live app"
+   ]
+  },
+  "vigil": {
+   "status": "neatHack",
+   "text": "Payment-ops agent with a tamper-evident SHA-256 decision log.",
+   "metrics": "{tests} tests · {passing} passing",
+   "links": [
+    "GitHub"
+   ]
+  }
+ },
+ "learning": "cybersecurity",
+ "recognition": [
+  "Standout, Agora Agents",
+  "3rd place, Lepton Agents",
+  "Lepton Peer Mentor",
+  "Arc Architects role holder",
+  "Arc Open Source Showcase",
+  "Featured in The Agent Times",
+  "Member, NUBASS FUD chapter"
+ ],
+ "footnote": "Figures are testnet activity unless marked mainnet. Current numbers and case studies:"
+}

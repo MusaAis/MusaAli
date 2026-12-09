@@ -63,6 +63,7 @@ collections:
       - {label: Slug, name: slug, widget: string, hint: "Lowercase, no spaces"}
       - {label: Title, name: title, widget: string}
       - {label: Date, name: date, widget: string, hint: "For example: December 2026"}
+      - {label: Exact date (for the RSS feed), name: iso_date, widget: string, required: false, hint: "YYYY-MM-DD. If empty, the first of the month above is used"}
       - {label: Published, name: published, widget: boolean, default: false}
       - {label: Summary, name: summary, widget: text}
       - {label: Body, name: body_md, widget: markdown}
@@ -168,7 +169,7 @@ collections:
           - {label: Community, name: community, widget: string}
           - {label: How I build, name: how, widget: text}
       - name: stats
-        label: AgoraFX stats
+        label: Live stats (refreshed nightly)
         file: data/stats.json
         format: json
         fields:
@@ -186,3 +187,50 @@ collections:
               - {label: Markets, name: markets, widget: number}
               - {label: Staked, name: staked, widget: number}
               - {label: Slashed, name: slashed, widget: number}
+              - {label: Settled markets, name: settled, widget: number, required: false, hint: "Filled by the nightly job. Leave empty to hide the sentence"}
+              - {label: Open markets, name: active, widget: number, required: false}
+          - label: KudiArc
+            name: kudiarc
+            widget: object
+            fields:
+              - {label: As of (YYYY-MM-DD or YYYY-MM), name: as_of, widget: string}
+              - {label: Swaps, name: swaps, widget: number}
+              - {label: Wallets, name: wallets, widget: number}
+              - {label: Swap volume (USD), name: volume, widget: number, value_type: float}
+              - {label: Yield TVL (USYC), name: yield_usyc, widget: number, value_type: float}
+          - label: CeedeBooks
+            name: ceedebooks
+            widget: object
+            fields:
+              - {label: As of (YYYY-MM-DD), name: as_of, widget: string}
+              - {label: Version tags, name: tags, widget: number}
+              - {label: Latest release, name: latest, widget: string}
+      - name: cv
+        label: CV (PDF and Résumé page)
+        file: data/cv.json
+        format: json
+        fields:
+          - {label: Name, name: title, widget: string}
+          - {label: Top line, name: eyebrow, widget: string}
+          - {label: Location line, name: location, widget: string}
+          - {label: Summary, name: summary, widget: text}
+          - label: Experience
+            name: experience
+            widget: list
+            fields:
+              - {label: Role, name: role, widget: string}
+              - {label: Dates, name: dates, widget: string}
+              - {label: Text, name: text, widget: text}
+          - label: Projects
+            name: projects
+            widget: object
+            hint: "Metrics use {placeholders} from each project's stat labels, for example {users} or {version_tags}"
+            fields:
+              - {label: AgoraFX, name: agorafx, widget: object, fields: [{label: Status, name: status, widget: string}, {label: Text, name: text, widget: text}, {label: Metrics, name: metrics, widget: string}, {label: Links (titles), name: links, widget: list, field: {label: Title, name: t, widget: string}}]}
+              - {label: CeedeBooks, name: ceedebooks, widget: object, fields: [{label: Status, name: status, widget: string}, {label: Text, name: text, widget: text}, {label: Metrics, name: metrics, widget: string}, {label: Links (titles), name: links, widget: list, field: {label: Title, name: t, widget: string}}]}
+              - {label: Bylaw, name: bylaw, widget: object, fields: [{label: Status, name: status, widget: string}, {label: Text, name: text, widget: text}, {label: Metrics, name: metrics, widget: string}, {label: Links (titles), name: links, widget: list, field: {label: Title, name: t, widget: string}}]}
+              - {label: KudiArc, name: kudiarc, widget: object, fields: [{label: Status, name: status, widget: string}, {label: Text, name: text, widget: text}, {label: Metrics, name: metrics, widget: string}, {label: Links (titles), name: links, widget: list, field: {label: Title, name: t, widget: string}}]}
+              - {label: Vigil, name: vigil, widget: object, fields: [{label: Status, name: status, widget: string}, {label: Text, name: text, widget: text}, {label: Metrics, name: metrics, widget: string}, {label: Links (titles), name: links, widget: list, field: {label: Title, name: t, widget: string}}]}
+          - {label: Learning line, name: learning, widget: string, required: false}
+          - {label: Recognition, name: recognition, widget: list, field: {label: Item, name: item, widget: string}}
+          - {label: Footnote, name: footnote, widget: string}

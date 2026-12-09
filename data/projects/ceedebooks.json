@@ -11,7 +11,7 @@
  "how": "For each invoice, the agent checks it against the purchase order and the delivery receipt, then decides to pay, hold or escalate. It records its decision on the blockchain first. Then the business’s own smart contract either pays or refuses, based on the limits the owner set. The records are signed and anchored on-chain, so anyone can check them.",
  "stats": [
   {
-   "v": "41",
+   "v": "44",
    "l": "Version tags"
   },
   {
@@ -19,7 +19,7 @@
    "l": "Automated tests"
   },
   {
-   "v": "v1.3.3.4",
+   "v": "v1.3.4.4",
    "l": "Latest release"
   }
  ],
@@ -41,8 +41,9 @@
   "Prompt injection: invoice text is sanitised and covered by tests, including a self-found bug that stripped legitimate newlines."
  ],
  "limits": [
-  "Prompt injection is covered by hardening tests.",
-  "The contract enforces limits and proves a decision was committed first; the invoice match itself runs off-chain."
+  "Runs on Arc Testnet with test USDC, not real funds.",
+  "The contract enforces limits and proves a decision was committed first; the invoice match itself runs off-chain.",
+  "Prompt injection is reduced by sanitising invoice text and by hardening tests, not eliminated; the contract’s spending limits cap the damage of a bad decision."
  ],
  "image": "ceedebooks.webp",
  "alt": "CeedeBooks home page",
