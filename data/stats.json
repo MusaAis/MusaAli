@@ -1,27 +1,27 @@
 {
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "agorafx": {
   "users": 160,
   "predictions": 12142,
   "tvl": 17858,
-  "decisions": 59318,
-  "x402": 49137,
+  "decisions": 59639,
+  "x402": 49437,
   "accuracy": 49.4,
-  "markets": 8575,
-  "staked": 3956,
-  "slashed": 1467,
-  "settled": 8574,
+  "markets": 8599,
+  "staked": 3972,
+  "slashed": 1473,
+  "settled": 8598,
   "active": 1
  },
  "kudiarc": {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "swaps": 1955,
   "wallets": 506,
   "volume": 129280.26,
   "yield_usyc": 11904.3458
  },
  "ceedebooks": {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "tags": 44,
   "latest": "v1.3.4.4"
  }
