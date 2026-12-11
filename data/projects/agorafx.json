@@ -7,7 +7,7 @@
   "Standout · Agora Agents",
   "3rd place · Lepton Agents"
  ],
- "summary": "An AI agent that opens, bets on and settles currency-prediction markets on its own. It pays for its own data, and it loses part of its stake every time it gets a call wrong.",
+ "summary": "I built and deployed an AI agent that opens, bets on and settles currency-prediction markets on its own. It pays for its own data, and it loses part of its stake every time it gets a call wrong.",
  "problem": "People and software need reliable currency information, especially for African currencies. And when an AI makes predictions, being wrong should have a real cost.",
  "how": "The agent pays a small fee for a market signal, asks an AI model for a forecast, then opens a market and puts money behind its answer on the blockchain. Later it settles the result. If it was wrong, it loses part of its stake. Every decision is saved with a digital fingerprint so it can be checked.",
  "stats": [

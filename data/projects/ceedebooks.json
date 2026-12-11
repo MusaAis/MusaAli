@@ -6,7 +6,7 @@
  "badges": [
   "Built for Tameion Agents"
  ],
- "summary": "An AI agent that pays a small business’s bills and shows its work. The AI proposes each payment, and a smart contract enforces the spending limits.",
+ "summary": "I developed an AI agent that pays a small business’s bills and shows its work. The agent proposes each payment, and a smart contract caps what it can spend.",
  "problem": "Small businesses often pay bills from spreadsheets and chat messages, with little control and no clear record.",
  "how": "For each invoice, the agent checks it against the purchase order and the delivery receipt, then decides to pay, hold or escalate. It records its decision on the blockchain first. Then the business’s own smart contract either pays or refuses, based on the limits the owner set. The records are signed and anchored on-chain, so anyone can check them.",
  "stats": [

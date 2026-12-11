@@ -6,7 +6,7 @@
  "badges": [
   "Built for NEAR HACKATHON 2026"
  ],
- "summary": "Give AI money. Keep the rules. A vault on NEAR that lets an AI agent spend only within limits its owner sets.",
+ "summary": "Give AI money. Keep the rules. I designed and deployed a vault on NEAR mainnet that lets an AI agent spend only within limits its owner sets.",
  "problem": "An AI agent can be tricked or hacked. If it holds a key to your money, you could lose all of it.",
  "how": "The money sits in a vault contract, and the agent can only ask the vault to pay. The vault checks the owner’s limits: how much per payment, how much per day, who can be paid, plus emergency pause controls. A guardian also checks swap quotes and rejects any with hidden fees. Every decision goes into a log that can’t be quietly changed.",
  "stats": [

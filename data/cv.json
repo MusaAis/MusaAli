@@ -13,7 +13,7 @@
  "projects": {
   "agorafx": {
    "status": "Arc Testnet",
-   "text": "Autonomous agent that opens, bets on and settles FX prediction markets on Arc, paying for its own data over x402. Standout at Agora Agents; 3rd place at Lepton Agents.",
+   "text": "Built and deployed an autonomous agent that opens, bets on and settles FX prediction markets on Arc, paying for its own data over x402. Standout at Agora Agents; 3rd place at Lepton Agents.",
    "metrics": "{users} users · {predictions} predictions · {value_staked} staked · {agent_accuracy} agent accuracy",
    "links": [
     "GitHub",
@@ -22,7 +22,7 @@
   },
   "ceedebooks": {
    "status": "Arc Testnet",
-   "text": "AI accounts-payable agent for African SMEs; a smart contract enforces the spending limits.",
+   "text": "Developed an AI accounts-payable agent for African SMEs, plus the smart contract that caps what it can pay.",
    "metrics": "{automated_tests} automated tests · {version_tags} version tags · latest {latest_release}",
    "links": [
     "GitHub",
@@ -31,7 +31,7 @@
   },
   "bylaw": {
    "status": "NEAR mainnet",
-   "text": "Spending control for AI agents on NEAR: a Rust vault enforces limits, allowlists and emergency controls, with a hash-chained decision log.",
+   "text": "Designed and deployed a Rust vault on NEAR mainnet that caps agent spending, limits payments to allowlisted recipients and lets the owner pause everything; every decision goes into a hash-chained log.",
    "metrics": "Mainnet proof of an allowed spend, denials, pause and resume · first swap {first_swap_delivered_on_base} delivered on Base · {decisions_replayed_to_head_hash} decisions replayed to the head hash",
    "links": [
     "GitHub",
@@ -40,7 +40,7 @@
   },
   "kudiarc": {
    "status": "Arc Testnet",
-   "text": "Stablecoin swaps, escrow-backed remittance to 10 African countries and USYC yield. Payouts are simulated on testnet.",
+   "text": "Launched a stablecoin app on Arc Testnet for swaps, escrow-backed remittance to 10 African countries and USYC yield; payouts are simulated.",
    "metrics": "{swaps_via_the_app} swaps · {wallets} wallets · {volume} volume · {yield_tvl} yield TVL",
    "links": [
     "GitHub",
@@ -49,7 +49,7 @@
   },
   "vigil": {
    "status": "neatHack",
-   "text": "Payment-ops agent with a tamper-evident SHA-256 decision log.",
+   "text": "Created a payment-ops agent that writes every decision to a tamper-evident SHA-256 log.",
    "metrics": "{tests} tests · {passing} passing",
    "links": [
     "GitHub"
