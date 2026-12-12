@@ -29,6 +29,6 @@ jobs:
           git add data static/cv.pdf
           git diff --cached --quiet && exit 0
           git config user.name "stats-bot" && git config user.email "stats-bot@users.noreply.github.com"
-          git commit -m "Refresh stats" && git pull --rebase origin "${GITHUB_REF_NAME}" && git push
+          git commit -m "Refresh stats" -m "Co-authored-by: Musa Ali <177431363+MusaAis@users.noreply.github.com>" && git pull --rebase origin "${GITHUB_REF_NAME}" && git push
       # Runs last on purpose: the data is committed first, then a stale source turns the run red.
       - run: python scripts/check_fresh.py
