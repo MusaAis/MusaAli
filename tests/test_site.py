@@ -49,9 +49,9 @@ def test_descriptions_are_unique_per_page(dist):
 
 def test_email_changed_everywhere(dist):
     blob = ''.join(p.read_text('utf-8') for p in dist.rglob('*.html'))
-    assert 'musaali313@yahoo.com' in blob and 'musa143ais@gmail.com' not in blob
+    assert 'musa143ais@gmail.com' in blob and 'musaali313@yahoo.com' not in blob
     text = ''.join(pg.extract_text() for pg in PdfReader(ROOT / 'static/cv.pdf').pages)
-    assert 'musaali313@yahoo.com' in text and 'musa143ais' not in text
+    assert 'musa143ais@gmail.com' in text and 'musaali313' not in text
 
 
 def test_no_stale_cv_image(dist):
